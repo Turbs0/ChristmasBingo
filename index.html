@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menopause Bingo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  background: #f3f0e9;
+  display: flex;
+  justify-content: center;
+}
+
+.bingo {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+}
+
+.bingo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.board {
+  position: absolute;
+  left: 9.9%;
+  top: 33.07%;
+  width: 80.2%;
+  height: 56.1%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.square {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.square.marked::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e00000;
+  font-size: clamp(25px, 7vw, 65px);
+  font-weight: 900;
+  text-shadow: 1px 1px white;
+}
+
+.square:focus-visible {
+  outline: 3px solid #e00000;
+  outline-offset: -4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bingo">
+
+  <!-- Keep your original image in the same folder -->
+  <img src="menopause-bingo.webp"
+       alt="Menopause Christmas Bingo">
+
+  <div class="board" id="board"></div>
+
+</div>
+
+<script>
+const board = document.getElementById("board");
+
+for (let i = 0; i < 25; i++) {
+  const square = document.createElement("button");
+
+  square.className = "square";
+  square.type = "button";
+  square.setAttribute("aria-label", "Bingo square " + (i + 1));
+  square.setAttribute("aria-pressed", "false");
+
+  square.addEventListener("click", () => {
+    square.classList.toggle("marked");
+    square.setAttribute(
+      "aria-pressed",
+      square.classList.contains("marked")
+    );
+  });
+
+  board.appendChild(square);
+}
+</script>
+
+</body>
+</html>
